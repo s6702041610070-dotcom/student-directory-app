@@ -53,14 +53,15 @@ const UpdatePhone = () => {
 
   return (
     <View style={styles.container}>
-      {/* วิดีโอพื้นหลัง */}
+      {/* วิดีโอพื้นหลัง (เพิ่ม useNativeControls={false} และ isMuted={true} ให้แสดงผลบนเว็บได้) */}
       <Video
         source={require('../../assets/back3.mp4')}
         style={styles.backgroundVideo}
         resizeMode={ResizeMode.COVER}
         shouldPlay
         isLooping
-        isMuted
+        isMuted={true}
+        useNativeControls={false}
       />
 
       <View style={styles.overlay}>
@@ -149,18 +150,17 @@ const styles = StyleSheet.create({
     paddingTop: 50,
     paddingHorizontal: 20,
   },
-  // กล่องฟอร์มแบบกระจกฝ้าโปร่งแสงโทนอุ่น
   glassCard: {
-    backgroundColor: 'rgba(255, 248, 240, 0.45)', // พื้นหลังสีครีมใสกลมกลืนกับท้องฟ้า
+    backgroundColor: 'rgba(255, 248, 240, 0.45)',
     borderRadius: 20,
     padding: 20,
     borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.6)', // ขอบกระจกสีขาวใส
+    borderColor: 'rgba(255, 255, 255, 0.6)',
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#0f172a', // สีน้ำเงินกรมท่าเข้ม คมชัด
+    color: '#0f172a',
     textAlign: 'center',
     marginBottom: 16,
     letterSpacing: 0.5,
@@ -168,13 +168,13 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1e293b', // สีสเลทเข้ม คมชัด อ่านง่าย
+    color: '#1e293b',
     marginBottom: 6,
     marginTop: 8,
   },
   input: {
     height: 48,
-    backgroundColor: 'rgba(255, 255, 255, 0.85)', // กล่องอินพุตสีขาวนวลโปร่งแสงเล็กน้อย
+    backgroundColor: 'rgba(255, 255, 255, 0.85)',
     borderRadius: 10,
     paddingHorizontal: 14,
     fontSize: 16,
@@ -211,10 +211,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cancelBtn: {
-    backgroundColor: '#d97706', // สีส้มอำพัน (เข้ากับแสงอาทิตย์ยามเย็น)
+    backgroundColor: '#d97706',
   },
   updateBtn: {
-    backgroundColor: '#0284c7', // สีฟ้าทะเลลึก ตัดกับปุ่มส้มอย่างลงตัว
+    backgroundColor: '#0284c7',
   },
   btnText: {
     color: '#ffffff',

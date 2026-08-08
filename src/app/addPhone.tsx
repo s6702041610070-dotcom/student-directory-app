@@ -4,10 +4,12 @@ import {
   Text,
   TextInput,
   View,
-  Pressable,
+  TouchableOpacity,
+  Alert,
   Image,
 } from "react-native";
 import { router } from "expo-router";
+import { RadioButton } from "react-native-paper";
 import api from "../utils/crud-api";
 
 export default function AddPhone() {
@@ -17,99 +19,86 @@ export default function AddPhone() {
 
   const handleAdd = async () => {
     if (!name || !tel) {
-      alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+      Alert.alert("แจ้งเตือน", "กรุณากรอกข้อมูลให้ครบถ้วน");
       return;
     }
 
     try {
       await api.post("phones", { name, sect, tel });
-      // สั่งย้ายกลับหน้าแรกทันทีหลังบันทึกสำเร็จ
       router.replace("/" as any);
     } catch (err) {
       console.log("ERROR", err);
-      alert("เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาตรวจสอบการเชื่อมต่อ API");
+      Alert.alert("เกิดข้อผิดพลาด", "ไม่สามารถบันทึกข้อมูลได้");
     }
   };
 
   return (
     <View style={styles.container}>
-      {/* 1. รูปภาพพื้นหลัง pak1.jpg จากโฟลเดอร์ assets นอกสุด */}
+      {/* 1. รูปภาพพื้นหลัง pak1.jpg */}
       <Image
         source={require("../../assets/pak1.jpg")}
         style={styles.backgroundImage}
         resizeMode="cover"
       />
 
-      {/* 2. ฟอร์มป้อนข้อมูล ลอยทับภาพพื้นหลัง */}
+      {/* 2. ฟอร์มแบบไม่มีกล่องการ์ดพื้นหลัง */}
       <View style={styles.overlay}>
-        <Text style={styles.title}>Add New Phone</Text>
+        <Text style={styles.title}>Add New Student</Text>
 
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Name:</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Your Name"
-            placeholderTextColor="#888"
-            value={name}
-            onChangeText={setName}
-          />
-        </View>
+        {/* ช่องกรอก Name */}
+        <Text style={styles.label}>Name:</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Your Name"
+          placeholderTextColor="#94a3b8"
+          value={name}
+          onChangeText={setName}
+        />
 
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Section:</Text>
-          <View style={styles.radioGroup}>
-            <Pressable
-              style={styles.radioOption}
-              onPress={() => setSect("CED")}
-            >
-              <View
-                style={[
-                  styles.radioOuter,
-                  sect === "CED" && styles.radioSelected,
-                ]}
-              >
-                {sect === "CED" && <View style={styles.radioInner} />}
-              </View>
+        {/* ตัวเลือก Section */}
+        <Text style={styles.label}>Section:</Text>
+        <RadioButton.Group
+          value={sect}
+          onValueChange={(value) => setSect(value)}
+        >
+          <View style={styles.radioRow}>
+            <View style={styles.radioItem}>
+              <RadioButton value="CED" color="#0284c7" uncheckedColor="#ffffff" />
               <Text style={styles.radioText}>CED</Text>
-            </Pressable>
-
-            <Pressable
-              style={styles.radioOption}
-              onPress={() => setSect("TCT")}
-            >
-              <View
-                style={[
-                  styles.radioOuter,
-                  sect === "TCT" && styles.radioSelected,
-                ]}
-              >
-                {sect === "TCT" && <View style={styles.radioInner} />}
-              </View>
+            </View>
+            <View style={styles.radioItem}>
+              <RadioButton value="TCT" color="#0284c7" uncheckedColor="#ffffff" />
               <Text style={styles.radioText}>TCT</Text>
-            </Pressable>
+            </View>
           </View>
-        </View>
+        </RadioButton.Group>
 
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Tel:</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Phone No."
-            placeholderTextColor="#888"
-            value={tel}
-            onChangeText={setTel}
-            keyboardType="phone-pad"
-          />
-        </View>
+        {/* ช่องกรอก Tel */}
+        <Text style={styles.label}>Tel:</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Phone No."
+          placeholderTextColor="#94a3b8"
+          value={tel}
+          onChangeText={setTel}
+          keyboardType="phone-pad"
+        />
 
-        <View style={styles.btnGroup}>
-          <Pressable style={styles.cancelBtn} onPress={() => router.back()}>
+        {/* ปุ่ม Cancel และ Add Student */}
+        <View style={styles.buttonRow}>
+          <TouchableOpacity
+            style={[styles.btn, styles.cancelBtn]}
+            onPress={() => router.back()}
+          >
             <Text style={styles.btnText}>Cancel</Text>
-          </Pressable>
+          </TouchableOpacity>
 
-          <Pressable style={styles.addBtn} onPress={handleAdd}>
-            <Text style={styles.btnText}>Add Phone</Text>
-          </Pressable>
+          <TouchableOpacity
+            style={[styles.btn, styles.addBtn]}
+            onPress={handleAdd}
+          >
+            <Text style={styles.btnText}>Add Student</Text>
+          </TouchableOpacity>
         </View>
       </View>
     </View>
@@ -132,100 +121,78 @@ const styles = StyleSheet.create({
   },
   overlay: {
     flex: 1,
-    backgroundColor: "transparent",
-    paddingTop: 35,
-    paddingHorizontal: 25,
+    paddingTop: 60,
+    paddingHorizontal: 24,
   },
   title: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: "bold",
-    color: "#00FF66",
+    color: "#ffffff",
     textAlign: "center",
-    marginBottom: 15,
-    textShadowColor: "rgba(0, 0, 0, 0.9)",
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 4,
-  },
-  inputGroup: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
+    marginBottom: 20,
+    letterSpacing: 0.5,
+    textShadowColor: "rgba(0, 0, 0, 0.4)",
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   label: {
-    width: 75,
-    fontSize: 15,
-    fontWeight: "bold",
-    color: "#FFFFFF",
-    textShadowColor: "rgba(0, 0, 0, 0.9)",
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 4,
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#ffffff",
+    marginBottom: 6,
+    marginTop: 10,
+    textShadowColor: "rgba(0, 0, 0, 0.4)",
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   input: {
-    flex: 1,
+    height: 48,
     backgroundColor: "rgba(255, 255, 255, 0.95)",
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 6,
-    fontSize: 14,
-    color: "#000",
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    fontSize: 16,
+    color: "#0f172a",
+    fontWeight: "500",
   },
-  radioGroup: {
-    flexDirection: "row",
-    gap: 20,
-  },
-  radioOption: {
+  radioRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    marginVertical: 2,
   },
-  radioOuter: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    borderWidth: 2,
-    borderColor: "#FFF",
+  radioItem: {
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "rgba(0, 0, 0, 0.3)",
-  },
-  radioSelected: {
-    borderColor: "#00FF66",
-  },
-  radioInner: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: "#00FF66",
+    marginRight: 24,
   },
   radioText: {
-    fontSize: 14,
-    color: "#FFFFFF",
-    fontWeight: "bold",
-    textShadowColor: "rgba(0, 0, 0, 0.9)",
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 4,
+    color: "#ffffff",
+    fontSize: 16,
+    fontWeight: "600",
+    textShadowColor: "rgba(0, 0, 0, 0.4)",
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
-  btnGroup: {
+  buttonRow: {
     flexDirection: "row",
-    justifyContent: "center",
-    gap: 15,
-    marginTop: 12,
+    justifyContent: "space-between",
+    marginTop: 28,
+    gap: 12,
+  },
+  btn: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 10,
+    alignItems: "center",
   },
   cancelBtn: {
     backgroundColor: "#d97706",
-    paddingVertical: 8,
-    paddingHorizontal: 20,
-    borderRadius: 6,
   },
   addBtn: {
-    backgroundColor: "#4b5563",
-    paddingVertical: 8,
-    paddingHorizontal: 20,
-    borderRadius: 6,
+    backgroundColor: "#0284c7",
   },
   btnText: {
-    color: "#fff",
+    color: "#ffffff",
     fontWeight: "bold",
-    fontSize: 14,
+    fontSize: 16,
   },
 });
